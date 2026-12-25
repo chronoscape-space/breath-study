@@ -15,7 +15,7 @@ function fitBars(){                                      // 화면 전체 높이
 addEventListener('resize',fitBars);addEventListener('load',fitBars);fitBars();
 </script>
 <title>숨 연습장</title>
-<meta name="claude:search" content="원이 커지고 작아지는 대로 따라 쉬는 호흡 연습 앱. 고른 숨, 복식, 공명, 생리적 한숨, 박스, 4-7-8, 부테이코 등 호흡법 10가지를 소리·목소리·진동으로 안내하고, 컨트롤 포즈와 숨참기 시간을 재고, 기록 달력과 안전 수칙, 근거 설명을 볼 수 있습니다. Breathing exercise, breath hold timer, box breathing.">
+<meta name="claude:search" content="막대, 도형, 모래시계, 원 위에서 움직이는 표시를 따라 쉬는 호흡 연습 앱. 고른 숨, 복식, 공명, 생리적 한숨, 박스, 4-7-8, 부테이코 등 호흡법 13가지를 소리·목소리·진동으로 안내하고, 컨트롤 포즈와 숨참기 시간을 재고, 기록 달력과 안전 수칙, 근거 설명을 볼 수 있습니다. Breathing exercise, breath hold timer, box breathing.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -61,8 +61,11 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 #stage{flex:1;min-height:0;display:grid;place-items:center;container-type:size;padding:0;border-radius:24px}#stage>*{grid-area:1/1}#stage .o{width:min(88cqw,88cqh);aspect-ratio:1;border-radius:50%}#orb{background:var(--orb);will-change:transform}#halo{border:2px solid #ffffff38}
 #ring{width:min(96cqw,96cqh);aspect-ratio:1;transform:rotate(-90deg);fill:none;stroke:#fff;stroke-width:1.6}
 #say{text-align:center;margin-top:6px}#ph{font-size:1.75rem;font-weight:700;line-height:1.25}#num{z-index:1;color:var(--orbi);font-size:3.6rem;font-weight:700;line-height:1.1}#rs{color:var(--ts);font-size:.95rem;min-height:1.5em}
+#shape{display:none;overflow:visible;width:min(94cqw,94cqh);aspect-ratio:1}#shape text{font-size:14px;fill:#fff;text-anchor:middle}#shape rect[data-i]{fill:var(--c)}#shape path[data-i]{stroke:var(--c)}#shape .dim{--c:color-mix(in srgb,var(--k) 38%,#56263f)}#shape [data-i]:not(.dim){--c:var(--k)}#dot{fill:#fff;stroke:#56263f;stroke-width:4}.sd{fill:currentColor;stroke:currentColor}.sd rect{stroke:none}
+#stage:not([data-s=orb]) #shape{display:block}#stage:not([data-s=orb]):is(*) :is(#orb,#halo,#ring){display:none}#stage:not([data-s=orb]) #num{color:#fff}#stage[data-s=bar] #shape{width:min(100cqw,340cqh);aspect-ratio:32/9}#stage[data-s=bar] #num{transform:translateY(calc(-1*min(72px,34cqh)))}#stage:is([data-s=up],[data-s=glass]) #num{transform:translateX(min(36cqw,48cqh))}#stage:is([data-s=up],[data-s=glass]) #shape{width:min(94cqh,76cqw)}
+.shp button{padding:6px 0;min-height:44px}.shp svg{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #run .seg button{font-size:.92rem}.rb{display:flex;gap:10px}.rb button{flex:1;min-height:58px;font-weight:700;background:#ffffff24}.rb .main{background:var(--orb);color:var(--orbi);flex:2}
-@media(max-height:560px){#say{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:0}#ph{font-size:1.3rem}#run .wave,#run .seg{display:none}#num{font-size:2.6rem}}
+@media(max-height:560px){#stage[data-s=bar] #num{transform:translateY(-60px)}#say{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:0}#ph{font-size:1.3rem}#run .wave,#run .seg{display:none}#num{font-size:2.6rem}}
 @media(max-width:379px){.m{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}}
 @media(min-width:900px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}.cols section{border-bottom:0}.hero{grid-template-columns:300px minmax(0,1fr);column-gap:56px;align-items:center;justify-items:start;text-align:left}.hero .disc{grid-row:1/9;width:270px!important;text-align:center;justify-self:center}}
 </style>
@@ -82,7 +85,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 <dialog id="run" aria-label="호흡 안내">
  <div class="rh"><b id="rn"></b><span id="left"></span></div>
  <div id="say"><p id="ph" role="status"></p><p id="rs"></p></div>
- <button id="stage" data-a="tap" aria-label="숨 안내 원"><span class="o" id="halo"></span><span class="o" id="orb"></span><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" stroke-dasharray="308" stroke-dashoffset="308"/></svg><span id="num"></span></button>
+ <button id="stage" data-a="tap" aria-label="숨 안내 원"><span class="o" id="halo"></span><span class="o" id="orb"></span><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" stroke-dasharray="308" stroke-dashoffset="308"/></svg><svg id="shape" aria-hidden="true"></svg><span id="num"></span></button>
  <div class="wave" id="rw"></div>
  <div class="seg" id="rg"></div>
  <div class="rb" id="rbt"></div>
@@ -96,6 +99,12 @@ const ALL=[.75,1,1.25],MINS=[1,3,5,10,15,20];
 const P=[
 {id:'even',n:'고른 숨 5-5',g:'처음',w:'들숨과 날숨의 길이를 똑같이',ph:[['들이쉬기',5,1,'in'],['내쉬기',5,0,'out']],min:MINS,u:'분',d:3,len:ALL,
  how:['앉거나 누워서 어깨 힘을 뺍니다.','코로 다섯을 세며 부드럽게 들이쉽니다. 다섯까지 못 가면 [짧게]로 바꿉니다.','다섯을 세며 내쉽니다. 코로 내쉬어도, 입으로 내쉬어도 됩니다.'],note:'영국 국민보건서비스(NHS)가 스트레스를 덜 때 권하는 방법이에요. 적어도 5분, 매일 하면 가장 좋다고 해요.',s:'nhs'},
+{id:'five4',n:'멈춤 넣은 5-5-5-5',g:'집중',w:'들숨·쉼·날숨·쉼을 5초씩',lock:1,ph:[['들이쉬기',5,1,'in'],['멈춤',5,1,'hold'],['내쉬기',5,0,'out'],['멈춤',5,0,'hold']],min:[1,3,5,10],u:'분',d:3,
+ how:['코로 5초 들이쉽니다.','5초 멈춥니다. 목을 잠그거나 힘주지 않습니다.','5초 내쉽니다.','5초 멈췄다가 다시 들이쉽니다.'],note:'박스 호흡을 5초로 늘린 것이에요. 힘들면 4초인 박스 호흡으로 바꾸세요.',s:'sigh'},
+{id:'ten',n:'긴 숨 10-10',g:'훈련',w:'10초 들이쉬고 10초 내쉬기',ph:[['들이쉬기',10,1,'in'],['내쉬기',10,0,'out']],min:[1,3,5,10],u:'분',d:1,len:[.6,.8,1],lab:['6초','8초','10초'],
+ how:['고른 숨 5-5가 편해진 다음에 합니다.','처음에는 [6초], 편해지면 [8초], 그다음 [10초]로 늘립니다.','처음부터 세게 들이쉬면 10초를 못 채웁니다. 아주 가늘게 들이쉽니다.'],note:'1분에 3번만 쉬는 아주 느린 호흡이라 처음에는 길어요. 숨이 모자라 헐떡이면 참지 말고 초를 줄이세요. 10초가 5초보다 몸에 더 좋다고 확인된 것은 아니에요.'},
+{id:'mix',n:'세 박자 이어 하기',g:'훈련',w:'5·5 → 5·5·5·5 → 10·10',lock:1,ph:[['들이쉬기',5,1,'in'],['내쉬기',5,0,'out'],['들이쉬기',5,1,'in'],['멈춤',5,1,'hold'],['내쉬기',5,0,'out'],['멈춤',5,0,'hold'],['길게 들이쉬기',10,1,'in'],['길게 내쉬기',10,0,'out']],min:[1,2,4,6],u:'번',d:2,
+ how:['5초 들이쉬고 5초 내쉽니다.','5초 들이쉬고, 5초 멈추고, 5초 내쉬고, 5초 멈춥니다.','10초 들이쉬고 10초 내쉽니다. 여기까지 50초가 한 번입니다.'],note:'고른 숨과 5-5-5-5를 따로 해서 둘 다 편할 때 하세요. 마지막 10초가 모자라면 그 부분만 평소처럼 쉬어도 돼요.'},
 {id:'belly',n:'복식 4-6',g:'진정',w:'배로 쉬고 날숨을 길게',ph:[['들이쉬기',4,1,'in'],['내쉬기',6,0,'out']],min:MINS,u:'분',d:5,len:ALL,
  how:['한 손은 배에, 한 손은 가슴에 얹습니다.','코로 들이쉴 때 배에 얹은 손이 올라오게 합니다. 가슴 손은 되도록 가만히 둡니다.','내쉴 때 배가 저절로 가라앉게 둡니다. 배를 억지로 조이지 않습니다.'],note:'다른 호흡법의 바탕이에요. 처음이면 누워서 하는 쪽이 배의 움직임을 느끼기 쉬워요.',s:'lung'},
 {id:'reson',n:'공명 호흡',g:'진정',w:'1분에 약 5.5번, 느리고 고르게',ph:[['들이쉬기',5.5,1,'in'],['내쉬기',5.5,0,'out']],min:MINS,u:'분',d:5,len:ALL,
@@ -165,14 +174,16 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)');
 // ── 자료 {v:1, r:[{id, at:끝난 때(ms), k:'p'연습|'cp'컨트롤 포즈|'hold'숨참기|'tab'인터벌, v:초, p:호흡법, f:느낌}], cf}
 const KEY='sum-v1',KS=['p','cp','hold','tab'],CAP=180;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const blank=()=>({v:1,r:[],cf:{ok:0,snd:1,voc:'f',vib:1,big:0,pat:'even',amt:{},len:{},my:[4,0,6,0],hk:'cp'}});
+const blank=()=>({v:1,r:[],cf:{ok:0,snd:1,voc:'f',vib:1,big:0,pat:'even',amt:{},len:{},my:[4,0,6,0],hk:'cp',shp:'bar'}});
+// 움직이는 모양. 네모·팔각형은 왼쪽 아래에서 위로, 별은 맨 위 꼭짓점에서 오른쪽으로 돈다
+const SHP=[['bar','가로 막대','<path d="M3 12h18"/><circle cx="9" cy="12" r="3"/>'],['up','위아래','<path d="M12 3v18"/><circle cx="12" cy="9" r="3"/>'],['orb','커지는 원','<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/>'],['sq','네모','<path d="M4 4h16v16H4z"/>'],['oct','팔각형','<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/>'],['star','별','<path d="M12 2.500l2.900 6.200 6.600.8-4.900 4.600 1.300 6.700-5.900-3.300-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.8z"/>'],['glass','모래시계','<path d="M6 3h12M6 21h12M7 3c0 6 5 7 5 9s-5 3-5 9M17 3c0 6-5 7-5 9s5 3 5 9"/>']];
 const MYR=[[2,10],[0,10],[2,15],[0,8]];
 function norm(j){                        // 백업 파일 등 밖에서 온 자료는 아는 칸만, 맞는 꼴만 받는다
   if(!j||typeof j!=='object'||j.v!==1||!Array.isArray(j.r))return null;const D=blank(),seen=new Set(),c=j.cf||{},id=x=>P.some(p=>p.id===x);
   for(const e of j.r){if(!e||!KS.includes(e.k)||!(e.at>1e12&&e.at<1e14)||!(e.v>0&&e.v<36000))continue;let i=/^[a-z0-9]{4,24}$/.test(e.id)?e.id:uid();if(seen.has(i))i=uid();seen.add(i);
     D.r.push({id:i,at:e.at,k:e.k,v:e.v,...(e.k==='p'?{p:id(e.p)?e.p:'mine'}:{}),...([1,2,3].includes(e.f)?{f:e.f}:{})})}
   D.r.sort((a,b)=>a.at-b.at);const F=D.cf;F.ok=[1,2].includes(c.ok)?c.ok:0;for(const k of['snd','vib','big'])if(k in c)F[k]=c[k]?1:0;if(['f','m',''].includes(c.voc))F.voc=c.voc;if(id(c.pat))F.pat=c.pat;if(['cp','hold','tab'].includes(c.hk))F.hk=c.hk;
-  for(const p of P){const a=c.amt?.[p.id],l=c.len?.[p.id];if(p.min.includes(a))F.amt[p.id]=a;if(p.len?.[l])F.len[p.id]=l}
+  if(SHP.some(x=>x[0]===c.shp))F.shp=c.shp;for(const p of P){const a=c.amt?.[p.id],l=c.len?.[p.id];if(p.min.includes(a))F.amt[p.id]=a;if(p.len?.[l])F.len[p.id]=l}
   if(Array.isArray(c.my)&&c.my.length===4&&c.my.every((x,i)=>Number.isInteger(x)&&x>=MYR[i][0]&&x<=MYR[i][1]))F.my=c.my;return D}
 let DB=blank(),PREV=null,saveErr=false;
 function load(){let t=null;try{t=localStorage.getItem(KEY)}catch(e){}if(t===null)return false;try{const d=norm(JSON.parse(t));if(d){DB=d;return true}}catch(e){}try{localStorage.setItem(KEY+'-broken',t)}catch(e){}return false}
@@ -200,8 +211,8 @@ function wave(p){                        // 숨의 크기를 선으로. 가로 1
 const seg=(a,L,cur,lab)=>`<div class="seg" role="group" aria-label="${lab}">${L.map(([v,t])=>`<button data-a="${a}" data-x="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')}</div>`;
 const GS=()=>seg('snd',[[1,'소리 켬'],[0,'끔']],F().snd,'소리'),GV=()=>seg('voc',[['f','여자'],['m','남자'],['','끔']],F().voc,'목소리');
 function practice(){
-  const p=pat(F().pat),n=amt(p),ph=phases(p),tot=p.u==='분'?'':' · '+kr(p.flat?n*270-90:cyc(ph)*n),L=p.len?p.len.map((k,i)=>[i,p.len.length===2?['짧게','보통'][i]:p.len[0]===1?['보통','길게','더 길게'][i]:['짧게','보통','길게'][i]]):0;
-  $('hero').innerHTML=`<div class="disc"><div><h2>${p.n}</h2><p>${p.flat?'코로 작고 조용히':ph.map(x=>x[1]).join(' · ')+'초'}<br>${p.w}</p></div></div><div class="wave">${wave(p)}</div>
+  const p=pat(F().pat),n=amt(p),ph=phases(p),tot=p.u==='분'?'':' · '+kr(p.flat?n*270-90:cyc(ph)*n),L=p.len?p.len.map((k,i)=>[i,p.len.length===2?['짧게','보통'][i]:p.len[0]===1?['보통','길게','더 길게'][i]:p.lab?p.lab[i]:['짧게','보통','길게'][i]]):0;
+  $('hero').innerHTML=`<div class="disc"><div><h2>${p.n}</h2><p>${p.flat?'코로 작고 조용히':ph.map(x=>x[1]).join(' · ')+'초'}<br>${p.w}</p></div></div>${p.flat?'':`<div><p class="cap">움직이는 모양: ${SHP.find(x=>x[0]===F().shp)[1]}</p><div class="seg shp" role="group" aria-label="움직이는 모양">${SHP.map(([k,n,i])=>`<button data-a="shp" data-x="${k}" aria-label="${n}" title="${n}" aria-pressed="${k===F().shp}"><svg viewBox="0 0 24 24">${i}</svg></button>`).join('')}</div></div>`}
   ${p.id==='mine'?['들이쉬기','멈춤','내쉬기','멈춤'].map((l,i)=>`<div class="f" style="padding:0"><span>${l}</span><span class="stp"><button data-a="my" data-x="${i},-1" aria-label="${l} 줄이기" ${F().my[i]<=MYR[i][0]?'disabled':''}>−</button><b>${F().my[i]}초</b><button data-a="my" data-x="${i},1" aria-label="${l} 늘리기" ${F().my[i]>=MYR[i][1]?'disabled':''}>+</button></span></div>`).join(''):''}
   ${L?'<div><p class="cap">한 숨의 길이</p>'+seg('len',L,F().len[p.id]??p.len.indexOf(1),'한 숨의 길이')+'</div>':''}<div><p class="cap">연습할 양</p>${seg('amt',p.min.map(m=>[m,m+p.u]),n,'연습할 양')}</div><button class="start" data-a="start">시작${tot}</button>`;
   const s=p.s&&SRC[p.s];
@@ -261,15 +272,48 @@ function cue(p,s){                       // 단계가 바뀌는 순간. s = 남�
   if(!AC)return;hush();const spoke=F().voc&&speak(p.v);if(!F().snd)return;const v=spoke?.09:.13;
   if(p.to>p.from&&s<=20)tone(p.v==='more'?440:294,p.v==='more'?494:440,s,v);else if(p.to<p.from&&s<=20)tone(440,262,s,v);else if(!p.prep)bell(p.v==='apnea'?440:587,v)}
 
+// ── 움직이는 모양. 한 바퀴 = 호흡 한 번, 색은 단계, 길이는 초에 비례한다
+const COL=p=>p.to>p.from?(p.v==='more'?'#ff7d5c':'#ffb99a'):p.to<p.from?'#84d6c6':'#f7e3a1';
+const spin=(n,r,a0)=>Array.from({length:n},(_,i)=>{const R=typeof r==='function'?r(i):r,t=(a0+i/n*360)*Math.PI/180;return[100+R*Math.sin(t),100-R*Math.cos(t)]});
+const VERT={sq:[[22,178],[22,22],[178,22],[178,178]],oct:spin(8,94,247.5),star:spin(10,i=>i%2?46:96,0)};
+function parts(k,C){                     // 단계마다 [시작, 끝] 둘레 비율. 네모·팔각형은 변을 초에 맞춰 나눠 주어 단계가 꼭짓점에서 바뀐다
+  const T=cyc(C.map(p=>[0,p.s]));let U=C.map(p=>p.s/T),N=1;
+  if(k==='sq'||k==='oct'){N=VERT[k].length;while(N<C.length)N*=2;const w=U.map(u=>u*N);U=w.map(x=>Math.max(1,Math.floor(x)));let d=N-U.reduce((a,b)=>a+b);
+    while(d){let b=-1;w.forEach((x,i)=>{if(d<0&&U[i]<2)return;const g=(x-U[i])*Math.sign(d);if(b<0||g>(w[b]-U[b])*Math.sign(d)+1e-9)b=i});U[b]+=Math.sign(d);d-=Math.sign(d)}}
+  let s=0;return U.map(u=>[s/N,(s+=u)/N])}
+function along(V,q){                     // 둘레의 q(0~1) 자리
+  const N=V.length,D=V.map((p,i)=>Math.hypot(V[(i+1)%N][0]-p[0],V[(i+1)%N][1]-p[1])),T=D.reduce((a,b)=>a+b);let s=clamp(q,0,1)*T,i=0;while(i<N-1&&s>D[i]){s-=D[i];i++}
+  const a=V[i],b=V[(i+1)%N],k=Math.min(1,s/D[i]);return{x:a[0]+(b[0]-a[0])*k,y:a[1]+(b[1]-a[1])*k,i,T,D}}
+function arc(V,a,b){const A=along(V,a),B=along(V,b);let d=`M${A.x.toFixed(2)} ${A.y.toFixed(2)}`;for(let i=A.i+1;i<=B.i;i++)d+=`L${V[i][0].toFixed(2)} ${V[i][1].toFixed(2)}`;return d+`L${B.x.toFixed(2)} ${B.y.toFixed(2)}`}
+const shape=()=>R?.pat&&!R.pat.flat?F().shp:'orb';
+function stage(){                        // 모양 뼈대를 한 번 그리고, move()가 표시만 옮긴다
+  const k=shape(),S=$('stage'),G=$('shape');S.dataset.s=k;$('rw').hidden=!R.pat||k!=='orb';if(k==='orb'){G.innerHTML='';return}
+  const C=R.L.filter(p=>!p.prep&&p.t0<R.L[1].t0+R.cy-.001),t0=R.L[1].t0,f=p=>(p.t0-t0)/R.cy;let g='';G.setAttribute('viewBox',k==='bar'?'0 0 320 90':'0 0 200 200');
+  if(k==='bar')g=C.map((p,i)=>{const x=12+f(p)*296,w=p.s/R.cy*296;return `<rect data-i="${i}" x="${x.toFixed(1)}" y="27" width="${w.toFixed(1)}" height="22" style="--k:${COL(p)}"/>${w>=34?`<text x="${(x+w/2).toFixed(1)}" y="74">${p.v==='more'?'더':p.to>p.from?'들숨':p.to<p.from?'날숨':'쉼'} ${p.s}</text>`:''}`}).join('')+'<circle id="dot" r="13" cy="38"/>';
+  else if(k==='up')g='<rect x="84" y="8" width="32" height="184" rx="16" fill="#ffffff24"/><rect id="fill" x="84" width="32" rx="16"/><circle id="dot" r="20" cx="100"/>';
+  else if(k==='glass')g='<defs><clipPath id="gt"><path d="M52 18h96c0 48-40 58-44 82h-8c-4-24-44-34-44-82z"/></clipPath><clipPath id="gb"><path d="M96 100h8c4 24 44 34 44 82H52c0-48 40-58 44-82z"/></clipPath></defs><g id="gg"><g fill="#ffffff1c"><path d="M52 18h96c0 48-40 58-44 82h-8c-4-24-44-34-44-82z"/><path d="M96 100h8c4 24 44 34 44 82H52c0-48 40-58 44-82z"/></g><g class="sd"><rect id="s1" x="40" width="120" clip-path="url(#gt)"/><rect id="s2" x="40" width="120" clip-path="url(#gb)"/><path id="s3" d="M100 98V182" stroke-width="4"/></g><path d="M52 18c0 48 44 58 44 82s-44 34-44 82M148 18c0 48-44 58-44 82s44 34 44 82M42 14h116M42 186h116" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>';
+  else{const V=VERT[k],f2=R.fr=parts(k,C);g=C.map((p,i)=>`<path data-i="${i}" d="${arc(V,...f2[i])}" fill="none" style="--k:${COL(p)}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'<circle id="dot" r="11"/>'}
+  G.innerHTML=g;R.on=-1}
+const SAND=q=>{q=clamp(q,0,1);return[18+82*Math.pow(q,.8),182-82*(1-Math.pow(1-q,.55))]};     // 위 모래 윗면, 아래 모래 윗면
+function move(p,x,t){
+  const k=shape();if(k==='orb')return;const c=p.prep?0:(t-R.L[1].t0)%R.cy,q=c/R.cy,l=p.from+(p.to-p.from)*x/p.s,A=(e,o)=>{for(const n in o)$(e).setAttribute(n,o[n])};
+  const i=p.prep?-1:(R.i-1)%(R.per||1);if(R.on!==i){R.on=i;$('shape').querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('dim',i>=0&&+e.dataset.i!==i))}
+  if(k==='bar')A('dot',{cx:(12+q*296).toFixed(2)});
+  else if(k==='up'){const y=172-144*l;A('dot',{cy:y.toFixed(2)});A('fill',{y:(y-16).toFixed(2),height:(208-y).toFixed(2),fill:p.prep?'#ffb99a':COL(p)})}
+  else if(k==='glass'){let u=1,an=0,fl=0;if(p.g){const e=t-p.g[0];u=e/p.g[1];fl=1;if(!RM.matches&&e<.5)an=-180*(1+Math.cos(Math.PI*e/.5))/2}      // 숨의 방향이 바뀌면 뒤집고 다시 흐른다
+    const [a,b]=SAND(u);A('s1',{y:a.toFixed(2),height:Math.max(0,100-a).toFixed(2)});A('s2',{y:b.toFixed(2),height:(182-b).toFixed(2)});A('s3',{opacity:fl&&u<.985&&!an?1:0});A('gg',{transform:`rotate(${an.toFixed(1)} 100 100)`});$('shape').querySelector('.sd').style.color=p.g?COL(p):p.to?'#ffb99a':'#84d6c6'}
+  else{const z=R.fr[Math.max(0,i)],o=along(VERT[k],i<0?0:z[0]+(z[1]-z[0])*x/p.s);A('dot',{cx:o.x.toFixed(2),cy:o.y.toFixed(2)})}}
+
 // ── 실행. 시작 시각에서 지난 시간으로만 계산해 밀리지 않는다
 let R=null,wl=null;
 const now=()=>performance.now()/1000;
 async function wake(){try{if(!wl&&!document.hidden){const x=await navigator.wakeLock.request('screen');if(!R)return x.release();wl=x;x.onrelease=()=>{if(wl===x)wl=null}}}catch(e){}}
-function build(steps,start){let t=0,from=start;return steps.map(x=>{const q={...x,from,t0:t};t+=x.s;from=x.to;return q})}
+function build(steps,start){let t=0,from=start;const L=steps.map(x=>{const q={...x,from,t0:t};t+=x.s;from=x.to;return q}),dir=p=>p.prep?0:Math.sign(p.to-p.from);
+  L.forEach((p,i)=>{if(!dir(p))return;const b=L[i-1];if(b&&dir(b)===dir(p)){p.g=b.g;p.g[1]+=p.s}else p.g=[p.t0,p.s]});return L}   // g = 같은 방향으로 이어진 숨의 [시작, 길이]
 const el=()=>R.paused!=null?R.paused:now()-R.start;
-function begin(o){audio();R={i:-1,paused:null,...o,start:now()};R.tot=R.L?R.L.at(-1).t0+R.L.at(-1).s:0;$('rn').textContent=R.n;$('rw').innerHTML=R.pat?wave(R.pat)+(R.pat.flat?'':'<i hidden></i>'):'';$('rw').hidden=!R.pat;$('toast').hidden=true;
+function begin(o){audio();R={i:-1,paused:null,...o,start:now()};R.tot=R.L?R.L.at(-1).t0+R.L.at(-1).s:0;$('rn').textContent=R.n;$('rw').innerHTML=R.pat?wave(R.pat)+(R.pat.flat?'':'<i hidden></i>'):'';stage();$('toast').hidden=true;
   $('num').textContent='';$('rs').textContent='';$('left').textContent='';btns();if(!$('run').open)$('run').showModal();if(location.hash!=='#run')location.hash='run';wake();cancelAnimationFrame(raf);frame()}
-function btns(){$('rg').innerHTML=[['snd','소리'],['voc','목소리']].map(([k,t])=>`<button data-a="tg" data-x="${k}" aria-pressed="${!!F()[k]}">${t} ${F()[k]?'켬':'끔'}</button>`).join('');
+function btns(){$('rg').innerHTML=[['snd','소리'],['voc','목소리']].map(([k,t])=>`<button data-a="tg" data-x="${k}" aria-pressed="${!!F()[k]}">${t} ${F()[k]?'켬':'끔'}</button>`).join('')+(R.pat&&!R.pat.flat?`<button data-a="nshp">모양 바꾸기</button>`:'');
   const hold=R.L&&R.L[R.i]?.v==='apnea';$('rbt').innerHTML=R.rec?'<button data-a="quit">취소</button><button class="main" data-a="tap">지금 숨 쉬기</button>':hold?'<button data-a="quit">그만</button><button class="main" data-a="tap">지금 숨 쉬기</button>':R.k==='tab'?'<button data-a="quit">그만</button>':`<button data-a="quit">그만</button><button class="main" data-a="pause">${R.paused!=null?'이어 하기':'잠깐 멈춤'}</button>`}
 let raf=0;
 const orb=(l,q)=>{$('orb').style.transform=`scale(${RM.matches?.8:(.42+.58*l).toFixed(4)})`;$('ring').firstChild.style.strokeDashoffset=(308*(1-clamp(q,0,1))).toFixed(1)};
@@ -280,12 +324,12 @@ function frame(){if(!R)return;raf=requestAnimationFrame(frame);const t=el();
   if(t>=R.tot)return finish();
   let i=Math.max(0,R.i);while(t>=R.L[i].t0+R.L[i].s)i++;const p=R.L[i],x=t-p.t0;
   if(i!==R.i){R.i=i;$('ph').textContent=p.l;$('rs').textContent=p.tag||'';btns();if(R.paused==null)cue(p,p.s-x)}
-  $('num').textContent=Math.ceil(p.s-x-.001);$('left').textContent=p.prep?'':'남은 시간 '+ms(Math.ceil(R.tot-t));orb(p.s>20?p.to:lvAt(p.from,p.to,x/p.s),x/p.s);
+  $('num').textContent=Math.ceil(p.s-x-.001);$('left').textContent=p.prep?'':'남은 시간 '+ms(Math.ceil(R.tot-t));orb(p.s>20?p.to:lvAt(p.from,p.to,x/p.s),x/p.s);move(p,x,t);
   const d=$('rw').querySelector('i');if(d){d.hidden=!!p.prep;if(!p.prep){const c=(t-R.L[1].t0)%R.cy;d.style.left=c/R.cy*100+'%';d.style.top=(37-34*lvAt(p.from,p.to,x/p.s))/40*100+'%'}}}
 const PREP=l=>({l:'준비',s:4,to:l,v:'ready',prep:1});
 function startP(id,n,name){const p=pat(id),ph=phases(p),end=ph.at(-1)[2],c=rounds(p,n),S=[PREP(end)];
   for(let i=0;i<c;i++)for(const [l,s,to,v] of ph){if(p.flat&&i===c-1&&v==='rest')continue;S.push({l,s,to,v,tag:`${c}${p.flat?'세트':'번'} 가운데 ${i+1}`})}
-  begin({k:'p',p:id,n:name||p.n,pat:p,cy:cyc(ph),L:build(S,end)})}
+  begin({k:'p',p:id,n:name||p.n,pat:p,cy:cyc(ph),per:ph.length,L:build(S,end)})}
 function startH(){const k=F().hk;if(k!=='tab')return begin({k,rec:1,n:HK[k][0]});const h=half(),S=[];
   RESTS.forEach((r,i)=>{S.push({l:'편하게 호흡',s:r,to:.35,v:i?'free':'rest',tag:'몰아쉬지 말고 평소처럼'},{l:'숨 참기',s:h,to:.75,v:'apnea',tag:`6번 가운데 ${i+1}`})});begin({k,n:HK.tab[0],L:build(S,.35)})}
 const add=r=>{const x={id:uid(),at:Date.now(),...r};commit(()=>DB.r.push(x));try{if(!DEMO)navigator.storage?.persist?.()}catch(e){}return x.id};
@@ -309,6 +353,7 @@ const bn=x=>`숨연습장_백업_${ds(Date.now()).replace(/-/g,'')}.${x}`;
 const ACT={close,gate:()=>{want=null;gate()},ok:x=>{set('ok',+x);close();render();const f=want;want=null;f?.()},
  pick:x=>{close();set('pat',x);if(view!=='p')location.hash='p';else render();scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})},
  amt:x=>{F().amt[F().pat]=+x;save();render()},len:x=>{F().len[F().pat]=+x;save();render()},my:x=>{const [i,d]=x.split(',').map(Number),m=[...F().my];m[i]=clamp(m[i]+d,...MYR[i]);set('my',m);render()},
+ shp:x=>{set('shp',x);render()},nshp:()=>{const i=SHP.findIndex(x=>x[0]===F().shp);set('shp',SHP[(i+1)%SHP.length][0]);render();stage();btns()},
  snd:x=>{set('snd',+x);render()},voc:x=>{set('voc',x);render();if(x){audio();setTimeout(()=>{if(!R&&AC){hush();speak('in')}},250)}},hk:x=>{set('hk',x);render()},
  start:()=>{const p=pat(F().pat);guard(locked(p),()=>startP(p.id,amt(p)))},hstart:()=>guard(true,()=>{holds();if(!document.querySelector('[data-a=hstart]').disabled)startH()}),
  sos:()=>open(`<h2>먼저 확인하세요</h2><p class="warn">가슴 통증, 한쪽 마비, 실신, 입술이 파래짐, 쉬어도 낫지 않는 숨참이 있으면 바로 119.</p><a class="btn pri" style="display:grid;place-items:center;min-height:52px;border-radius:12px;text-decoration:none" href="tel:119">119 전화</a><p style="margin-top:14px">그런 증상이 없으면 앉아서 <b>작게</b> 4초 들이쉬고 6초 내쉽니다. 깊게 쉬지 않습니다. 봉투나 마스크를 대지 않습니다.</p><button class="btn" data-a="calm">2분 따라 하기</button><p class="soft" style="margin-top:8px">처음 겪는 일이거나 가라앉지 않으면 119에 연락하세요.</p><button class="btn" data-a="close">닫기</button>`),
